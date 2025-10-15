@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathod Gemini</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* --- TOKEN GATE STYLES (NEW) --- */
+  #token-gate {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10001; /* Highest z-index */
+    font-family: 'Poppins', sans-serif;
+  }
+  .token-box {
+    background: #ffffff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+  }
+  .token-box img {
+    max-width: 150px;
+    margin-bottom: 15px;
+  }
+  .token-box h2 {
+    margin-top: 0;
+    color: #333;
+    font-weight: 600;
+  }
+  .token-box p {
+    color: #6c757d;
+    font-size: 0.9em;
+    text-align: center;
+  }
+  .token-box input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1em;
+  }
+  .token-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #28a745;
+    color: white;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .token-box button:hover {
+    background-color: #218838;
+  }
+  #error-message {
+    color: #DB4437;
+    font-weight: 600;
+    margin-top: 10px;
+    height: 20px;
+    font-size: 0.9em;
+  }
+
+  /* --- ORIGINAL STYLES --- */
+  /* Keyframes for animations */
+  @keyframes googleBorderAnimation {
+    0%   { border-color: #4285F4; } 25%  { border-color: #DB4437; } 50%  { border-color: #F4B400; } 75%  { border-color: #0F9D58; } 100% { border-color: #4285F4; }
+  }
+  @keyframes textGradientAnimation {
+      0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; }
+  }
+  @keyframes heartBeat {
+      0% { transform: scale(0); opacity: 0; } 50% { transform: scale(1.2); opacity: 1; } 70% { transform: scale(1); } 100% { transform: scale(1); opacity: 0; }
+  }
+  @keyframes fadeInWishes {
+      0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Basic styling for the body */
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f0f2f5;
+    color: #343a40;
+    margin: 0;
+    padding: 0;
+  }
+  /* Main content container */
+  #main-content {
+    padding-top: 70px; /* Space for fixed header */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    border: 8px solid;
+    border-radius: 20px;
+    animation: googleBorderAnimation 8s linear infinite;
+    box-sizing: border-box;
+  }
+
+  /* Header Styles */
+  .header {
+    position: fixed; top: 0; left: 0; width: 100%; height: 70px; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-sizing: border-box; z-index: 999;
+  }
+  .header-logo img { height: 45px; }
+  .header-menu-icon {
+    display: flex; flex-direction: column; justify-content: space-around; width: 30px; height: 25px; cursor: pointer;
+  }
+  .header-menu-icon span {
+    display: block; height: 3px; background-color: #0F9D58; border-radius: 2px;
+  }
+  .header-menu-icon span:nth-child(2) { background-color: #DB4437; }
+  .header-menu-icon span:nth-child(3) { background-color: #4285F4; }
+
+  /* Hero Section Styles */
+  .hero-section {
+    position: relative; width: 100%; max-width: 800px; height: 400px; margin: 20px 0; border-radius: 1px; overflow: hidden; box-shadow: 0 8px 16px rgba(0, 2, 0, 3.15); display: flex; align-items: flex-end;
+    background-color: #1c1c1c; /* Dark background for empty space */
+  }
+  .hero-background-image {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: contain; /* Kept 'contain' for original size appearance */
+    object-position: right;
+    z-index: 1;
+  }
+  .hero-image-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to right, rgba(0,0,0,0.8) 10%, rgba(0,0,0,0) 70%); z-index: 2;
+  }
+  .hero-content {
+    position: relative; z-index: 3; width: 100%; padding: 30px; display: flex; justify-content: flex-start; /* Changed to start */ align-items: flex-end; color: white; box-sizing: border-box;
+  }
+  .hero-text-left {
+    text-align: left;
+    max-width: 60%; /* Adjusted max-width */
+    width: 100%; /* Ensure it takes available width */
+  }
+  .hero-text-left h4 {
+    font-size: 2.5em; margin: 0; color: #fff; font-weight: 400; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  }
+  .hero-text-left h1 {
+    font-size: 3.5em; line-height: 1em; margin: 0 0 10px 0; color: #fff; font-weight: 800; text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+  }
+  .hero-text-left .available-tag {
+    display: inline-block; background-color: #28a745; color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8em;
+  }
+
+  /* Container styling */
+  .container {
+    background-color: #ffffff; padding: 30px 40px; border-radius: 12px; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); max-width: 550px; width: 100%; text-align: center; margin: 20px; box-sizing: border-box;
+  }
+  h1 { color: #0056b3; margin-bottom: 5px; font-weight: 700; letter-spacing: 0.5px; }
+  h2 { color: #6c757d; font-size: 1.15em; margin-top: 0; font-weight: 400; }
+  h3 { border-bottom: 2px solid #0056b3; padding-bottom: 8px; margin-top: 35px; text-align: left; font-weight: 600; color: #495057; }
+  .download-btn {
+    display: inline-block; color: #ffffff; padding: 12px 22px; text-decoration: none; border-radius: 8px; font-weight: 600; margin: 8px 5px; transition: transform 0.2s ease, box-shadow 0.2s ease; border: none; cursor: pointer;
+  }
+  .download-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+  .file-btn { background-color: #28a745; }
+  .app-btn { background-color: #007bff; }
+  .gen-btn { background-color: #ffc107; color: #212529; }
+  ul { list-style-type: '✔️ '; text-align: left; padding-left: 20px; font-size: 1.05em; }
+  li { margin-bottom: 12px; }
+  p { text-align: left; font-size: 1.05em; color: #495057; }
+  .requirements-box {
+    background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 15px; text-align: left; font-family: 'Courier New', Courier, monospace; white-space: pre-wrap; word-wrap: break-word; font-size: 0.95em; color: #212529; line-height: 1.6;
+  }
+
+  /* Modal Styles */
+  .modal {
+    display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6);
+  }
+  .modal-content {
+    background-color: #fefefe; margin: 5% auto; border-radius: 8px; width: 90%; max-width: 800px; height: 80%; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-header { padding: 10px 15px; background-color: #0056b3; color: white; font-size: 1.2em; }
+  .close-button { color: #fff; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+  .modal-body { flex-grow: 1; }
+  iframe { width: 100%; height: 100%; border: none; }
+
+  /* Animated Footer Styles */
+  .animated-footer {
+    text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e9ecef;
+  }
+  .animated-footer p {
+    font-size: 0.9em; font-weight: 600; background: linear-gradient(to right, #4285F4, #DB4437, #F4B400, #0F9D58, #4285F4); background-size: 250% auto; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textGradientAnimation 6s linear infinite; text-align: center;
+  }
+
+  /* Animation Overlay Styles */
+  .animation-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.7); z-index: 2000; display: none; justify-content: center; align-items: center; flex-direction: column; opacity: 0; transition: opacity 0.5s ease;
+  }
+  .animation-overlay.active { display: flex; opacity: 1; }
+  .animation-overlay .heart { width: 100px; height: 100px; opacity: 0; transform: scale(0); }
+  .animation-overlay.active .heart { animation: heartBeat 1.5s ease-in-out forwards; }
+  .animation-overlay .wishes-text { font-size: 3em; color: white; text-shadow: 0 0 15px rgba(255, 255, 255, 0.7); opacity: 0; }
+  .animation-overlay.active .wishes-text { animation: fadeInWishes 1.5s ease-in-out 1.5s forwards; }
+
+
+  /* --- Mobile Responsive Styles --- */
+  @media (max-width: 768px) {
+    #main-content {
+      border-width: 5px;
+      padding: 0;
+      padding-top: 70px;
+      border-radius: 15px;
+    }
+    .hero-section {
+      height: 225px;
+      margin: 10px;
+      border-radius: 15px;
+      align-items: flex-end;
+      background-color: #1c1c1c; /* Background for contained image */
+    }
+    .hero-background-image {
+      object-position: center; /* Center the 'contained' image for mobile */
+    }
+    .hero-content {
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 20px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 60%;
+      height: auto;
+      justify-content: flex-start;
+      background: linear-gradient(to right, rgba(0,0,0,0.85) 10%, rgba(0,0,0,0) 80%);
+    }
+    .hero-text-left {
+      text-align: left;
+      width: 100%;
+      max-width: 100%;
+      margin-bottom: 10px;
+    }
+    .hero-text-left h4 { font-size: 1.5em; }
+    .hero-text-left h1 { font-size: 2.2em; }
+    
+    .container {
+      padding: 20px;
+      margin: 15px;
+      width: auto;
+    }
+    .download-btn {
+      display: block;
+      width: 90%;
+      margin: 10px auto;
+    }
+    .animation-overlay .wishes-text { font-size: 2em; }
+    .animated-footer { margin: 20px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="token-gate">
+  <div class="token-box">
+    <img src="https://i.ibb.co.com/DHkM5kGC/20251015-143318.png" alt="Logo">
+    <h2>Enter Access Token</h2>
+    <p>Please enter the token to view the content.</p>
+    <input type="password" id="token-input" placeholder="Enter your token">
+    <button id="submit-token">Unlock Content</button>
+    <p id="error-message"></p>
+  </div>
+</div>
+
+<div id="main-content" style="display:none;">
+
+  <div class="header">
+    <div class="header-logo">
+      <img src="https://i.ibb.co.com/DHkM5kGC/20251015-143318.png" alt="Talha Technologiya Logo">
+    </div>
+    <div id="menuIcon" class="header-menu-icon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="hero-section">
+    <img src="https://i.ibb.co.com/sp7XZs7g/20251015-135548.jpg" alt="Owner Photo" class="hero-background-image">
+    <div class="hero-image-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-text-left">
+        <h4>Hey, there</h4>
+        <h1>I AM TALHA PRODHAN</h1>
+        <span class="available-tag">Contact me</span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="container">
+    
+    <h1>Mathod by Talha</h1>
+    <h2>Gemini Student 1 Year Secret Trick</h2>
+
+    <h3>At first,</h3>
+    <p>Download the project file, then download the app to edit it:</p>
+    
+    <a href="https://drive.google.com/uc?id=1e-0oe3mxOh6sgwxPqhgqUVvPBZfSkEGH" class="download-btn file-btn">Download PLP File</a>
+    
+    <a href="https://play.google.com/store/apps/details?id=com.imaginstudio.imagetools.pixellab" class="download-btn app-btn" target="_blank">Download Pixellab</a>
+
+    <h3>Instructions:</h3>
+    <ul>
+      <li style="color:#d9534f;">Edit this file on Pixellab app</li>
+      <li>Change name</li>
+      <li>Change I'd number</li>
+      <li>Change Photo</li>
+    </ul>
+    
+    <h3>Requirements Note:</h3>
+    <pre class="requirements-box">
+Gemini Bin- 515462002110xxxx|08|2028
+Ip-  India
+Address 
+Street:  Tambaram East
+City:   Chennai
+State/province/area:    Tamil Nadu
+Zip code:  600059 
+Country calling code:  +91
+Country:  India 
+
+WORKING BIN😇</pre>
+    
+    <button id="openModalBtn" class="download-btn gen-btn">Bin to Card Generator</button>
+
+    <footer class="animated-footer">
+      <p>&copy;Talha Webapps 2025-2026, all rights reserved.</p>
+    </footer>
+  </div>
+
+  <div id="myModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="close-button">&times;</span>
+        Card Generator
+      </div>
+      <div class="modal-body">
+        <iframe src="https://svu4vfes7keazcihtmhsua.on.drv.tw/CardToto/credit-card-checker/"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="animationOverlay" class="animation-overlay">
+    <svg class="heart" viewBox="0 0 32 29.6">
+      <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+      c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z" fill="#e74c3c"/>
+    </svg>
+    <div class="wishes-text">Best wishes for you!</div>
+  </div>
+
+</div> <script>
+// --- JavaScript for Token Protection (NEW) ---
+document.addEventListener('DOMContentLoaded', () => {
+  const tokenGate = document.getElementById('token-gate');
+  const mainContent = document.getElementById('main-content');
+  const tokenInput = document.getElementById('token-input');
+  const submitBtn = document.getElementById('submit-token');
+  const errorMessage = document.getElementById('error-message');
+
+  // ============== CHANGE YOUR TOKEN HERE ==============
+  const correctToken = 'TALHA-GEMINI-2025';
+  // ==================================================
+
+  function checkToken() {
+    if (tokenInput.value.trim() === correctToken) {
+      tokenGate.style.display = 'none';
+      mainContent.style.display = 'flex'; // Use 'flex' to match original body style
+    } else {
+      errorMessage.textContent = 'Invalid Token. Please try again.';
+      tokenInput.value = ''; // Clear the input field on failure
+    }
+  }
+
+  submitBtn.addEventListener('click', checkToken);
+
+  // Allow pressing "Enter" to submit
+  tokenInput.addEventListener('keyup', function(event) {
+    if (event.key === 'Enter') {
+      checkToken();
+    }
+  });
+});
+
+
+// --- Original JavaScript for Modal and Menu ---
+var modal = document.getElementById("myModal");
+var btn = document.getElementById("openModalBtn");
+var span = document.getElementsByClassName("close-button")[0];
+
+btn.onclick = function() {
+  modal.style.display = "block";
+}
+span.onclick = function() {
+  modal.style.display = "none";
+}
+window.onclick = function(event) {
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+}
+
+var menuIcon = document.getElementById("menuIcon");
+var animationOverlay = document.getElementById("animationOverlay");
+
+menuIcon.onclick = function() {
+  animationOverlay.classList.add('active');
+  setTimeout(function() {
+    animationOverlay.classList.remove('active');
+  }, 4000); // 4 seconds
+}
+</script>
+
+</body>
+  </html>
+      
